@@ -1,4 +1,11 @@
+@use "../../../styles/breakpoints" as *;
 @import "../../../styles/variables";
+
+.page{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
 
 .main{
     flex: 1;
@@ -7,55 +14,100 @@
 .hero{
     position: relative;
     width: 100%;
-    min-height: 80vh;
+    // было 80vh; использую 100vh, чтобы секция точно занималла весь экран
+    min-height: 100vh;
     // padding-top: 80px;
 
-    background-image: url('../../../assets/brand/hero.png');
+    background-image: url('../../../assets/brand/hero_vertical.png');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
 
+    background-position: center 25%;
+
     display: flex;
     align-items: center;
+
+    @include up('md'){
+        //Тут должна быть какая-то замена для Backgrounnd-image, потому что ебано смотрится
+        background-image: url('../../../assets/brand/hero.png');
+        min-height: 80vh;
+        background-position: center;
+    }
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1;
 }
 
 .heroContent{
     position: relative;
     z-index: 2;
     color: white;
-    padding: 120px 0;
-    padding-top: 80px;
+    width: 100%; //Для мобилы чтобы всю плоскость занять
 
+    padding: 100px 16px 60px; //100 сверху под хедер, 16 безопасные бока
     display: flex;
     flex-direction: column;
-    align-items:flex-end;
+    align-items: flex-start; // Для мобилы чтобы текст слева был
+    text-align: left;
 
-    padding: 0 0 120px 80px;
-    max-width: 700px;
-    margin-left: clamp(200px, 20vw, 600px);
+    @include up('sm'){
+        padding: 120px 32px 80px;
+    }
+
+    @include up('lg'){
+        align-items: flex-end; //Для большого экрана сдвигаем вправо
+        text-align: right;
+        max-width: 700px;
+        margin-left: auto;
+        padding: 120px 0;
+    }
+
 }
 
-.hero::before{
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.3);
-    z-index: 1;
-
-}
 
 .title{ 
-    text-align: end;
-    max-width: 620px;
-    margin: 0 0 18px;
+    //мобильное начало
+    margin: 0 0 16px;
+    font-size: 2rem;
+    line-height: 1.2;
     
+    @include up('md'){
+        font-size: 2.5rem;
+    }
 
+    @include up('lg'){
+        text-align: right;
+        max-width: 620px;
+    }
 }
 
 
 .subTitle{
-    text-align: end;
-    max-width:  440px;
     color: $color-text-secondary;
     font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+
+    @include up('md'){
+        font-size: 1.125rem;
+    }
+
+    @include up('lg'){
+        text-align: right;
+        max-width: 440px;
+    }
+}
+
+.sectionCompact{
+    @include down('sm'){
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
 }

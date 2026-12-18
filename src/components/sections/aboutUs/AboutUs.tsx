@@ -16,12 +16,7 @@ export default function AboutUs(){
                                 <span className={s.titleWhite}>{ABOUT_TITLE_WHITE}</span>
                                 <span className={s.titleAccent}>{ABOUT_TITLE_ACCENT}</span>
                             </h1>
-                            <p className={s.text}>{ABOUT_TEXT.split("\n").map((line, i) => (
-                                <span key={i}>
-                                    {line}
-                                    <br/>
-                                </span>
-                            ))}</p>
+                            <p className={s.text}>{ABOUT_TEXT}</p>
                         </div>
                         <div className={s.stackPhoto}>
                             <div className={s.photoA}></div>

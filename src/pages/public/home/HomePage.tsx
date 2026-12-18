@@ -34,7 +34,7 @@ export default function HomePage(){
                     <Project />
                 </section>
 
-                <section className={`section section--tight {s.sectionCompact}`}>
+                <section className={`section section--tight ${s.sectionCompact}`}>
                     <Services />
                 </section>
             </main>

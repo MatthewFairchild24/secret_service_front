@@ -1,12 +1,23 @@
 @import '../../../styles/variables';
+@import '../../../styles/breakpoints';
 
 .containerService{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 32px;
 
     & svg{
         color: $contrast;
+    }
+
+    @include up ('sm') {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    @include up ('md') {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
     }
 }
 
@@ -14,6 +25,11 @@
 
     padding-bottom: 32px;
     font-weight: 700;
+    
+    @include up('sm'){
+        padding-bottom: 32px;
+        font-size: 2rem;
+    }
 
     .titleWhite{
         color:$color-text;

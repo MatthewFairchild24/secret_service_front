@@ -1,21 +1,30 @@
+@use '../../../styles/breakpoints' as *;
 @import '../../../styles/variables';
-
 
 .containerAboutUs{
     display: grid;
-    grid-template-columns: 0.5fr 0.5fr;
-    gap: 40px;  
-    justify-items: center;
+    grid-template-columns: 1fr;
+    gap: 32px;  
+    align-items: center;
+
+    @include up('md'){
+        grid-template-columns: minmax(0, 1fr) minmax(0,1fr);
+        gap: 40px;
+    }
     
 }
 
 .contentText{
     max-width: 550px;
-    align-items: center;
 
     .title{
         padding-bottom: 15px;
         font-weight: 700;
+        font-size: 1.75rem;
+
+        @include up('md'){
+            font-size: 2.25rem;
+        }
 
         .titleWhite{
             color:$color-text;
@@ -29,18 +38,23 @@
     .text{
         color:  $color-text-thirty;
         font-weight: 600;
+        line-height: 1.6;
+        white-space: pre-wrap;
         // color: $color-text-secondary;
     }
 }
 
 .stackPhoto{
     display: grid;
+    place-items: center;
+    position: relative;
     
 
     .photoA{
+        width: 100%;
+        max-width: 470px;
+        aspect-ratio: 470 / 360; //Для сохранения пропорции реальной картинки;
         background-image: url("../../../assets/brand/aboutUs.png");
-        width: 470px;
-        height: 360px;
         background-size: cover;
         background-position: center;
         border-radius: 3px;
@@ -53,10 +67,11 @@
 
     .photoButton{
         grid-area: 1 / 1;
-        justify-self: end;
-        align-self: end;
+        
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
 
-        transform: translate(-80px, 25px);
 
         color: $color-text-secondary;
         background-color: $gray-600;

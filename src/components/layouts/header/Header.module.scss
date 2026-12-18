@@ -1,5 +1,6 @@
 @import "../../../styles/variables";
 @import "../../../styles/mixins";
+@import "../../../styles/breakpoints";
 
 $fs-brand-title: clamp(18px, 0.35vw + 16px, 22px);
 $fs-nav: clamp(16px, 0.25vw + 14px, 18px);
@@ -12,7 +13,8 @@ $brand-color: #575757;
 $brandBlockH: 84px;
 
 .header {
-  background: $color-bg;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid $color-border;
   position: fixed;
   top: 0;
@@ -170,7 +172,7 @@ $brandBlockH: 84px;
     right: 0;
     bottom: -12px;
     height: 1px;
-    background: rgba($color-text, 0.35);
+    background: $accent;
   }
 }
 
@@ -246,7 +248,7 @@ $brandBlockH: 84px;
 
 /* ===== Бургер (по умолчанию скрыт) ===== */
 .burger {
-  display: none;
+  display: none; //По умолчанию чтобы не показывать
 
   width: 44px;
   height: 44px;
@@ -350,7 +352,7 @@ $brandBlockH: 84px;
   left: 12px;
   right: 12px;
 
-  top: 84px;
+  top: calc($brandBlockH + 16px);
 
   background: $color-bg;
   border: 1px solid $color-border;
@@ -449,6 +451,7 @@ $brandBlockH: 84px;
   .row {
     grid-template-columns: auto 1fr auto;
     column-gap: 12px;
+    height: 64px;
   }
 
   .headerContainer {

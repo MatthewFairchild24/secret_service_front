@@ -1,0 +1,16 @@
+
+$bp:(
+    xs:   425px,   // мобильный
+    sm:   768px,   // планшет
+    md:   1024px,  // маленький ноут
+    lg:   1280px,  // Full HD-диапазон
+    xl:   1920px,  //Большие экраны
+);
+
+@mixin down($key){
+    @media (max-width: map-get($bp, $key)) {@content;}
+}
+ 
+@mixin up($key){
+    @media (min-width: map-get($bp, $key)) {@content;}
+}
