@@ -1,35 +1,35 @@
+
+
 @use "../../../styles/breakpoints" as *;
 @import "../../../styles/variables";
 
-.page{
+.page {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-.main{
+.main {
     flex: 1;
 }
 
-.hero{
+
+.hero {
     position: relative;
     width: 100%;
-    // было 80vh; использую 100vh, чтобы секция точно занималла весь экран
     min-height: 100vh;
-    // padding-top: 80px;
 
     background-image: url('../../../assets/brand/hero_vertical.png');
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: center;
-
     background-position: center 25%;
 
-    display: flex;
-    align-items: center;
 
-    @include up('md'){
-        //Тут должна быть какая-то замена для Backgrounnd-image, потому что ебано смотрится
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  
+
+    @include up('md') {
         background-image: url('../../../assets/brand/hero.png');
         min-height: 80vh;
         background-position: center;
@@ -40,73 +40,75 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0, 0, 0, 0.4);
     z-index: 1;
 }
 
-.heroContent{
+.fluidOverride{
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+.heroContent {
     position: relative;
     z-index: 2;
     color: white;
-    width: 100%; //Для мобилы чтобы всю плоскость занять
+    width: 100%;
 
-    padding: 100px 16px 60px; //100 сверху под хедер, 16 безопасные бока
+    
+    padding: 100px 16px 60px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start; // Для мобилы чтобы текст слева был
+    align-items: flex-start;
     text-align: left;
 
-    @include up('sm'){
+    @include up('sm') {
         padding: 120px 32px 80px;
     }
 
-    @include up('lg'){
-        align-items: flex-end; //Для большого экрана сдвигаем вправо
+    
+    @include up('md') {
+        align-items: flex-end;
         text-align: right;
         max-width: 700px;
         margin-left: auto;
-        padding: 120px 0;
+        padding-right: clamp(32px, 8vw, 120px);
     }
-
 }
 
 
-.title{ 
-    //мобильное начало
+.title {
+    
     margin: 0 0 16px;
     font-size: 2rem;
     line-height: 1.2;
-    
-    @include up('md'){
-        font-size: 2.5rem;
-    }
+    width: 100%;  
 
-    @include up('lg'){
-        text-align: right;
-        max-width: 620px;
+    @include up('md') {
+        font-size: 2.5rem;
+        max-width: 620px;  
     }
 }
 
 
-.subTitle{
-    color: $color-text-secondary;
+.subTitle {
+    color: rgba(255, 255, 255, 0.75);  
     font-weight: 600;
     font-size: 1rem;
     line-height: 1.5;
     margin: 0;
+    width: 100%;  
 
-    @include up('md'){
+    @include up('md') {
         font-size: 1.125rem;
-    }
-
-    @include up('lg'){
-        text-align: right;
-        max-width: 440px;
+        max-width: 440px; 
     }
 }
 
-.sectionCompact{
-    @include down('sm'){
+.sectionCompact {
+    @include down('sm') {
         padding-top: 40px;
         padding-bottom: 40px;
     }

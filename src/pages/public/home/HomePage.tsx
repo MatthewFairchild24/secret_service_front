@@ -13,7 +13,7 @@ export default function HomePage(){
             <Header/>
             <main className={s.main}>
                 <section className={s.hero}>
-                    <Container>
+                    <Container className={s.fluidOverride}>
                         <div className={s.heroContent}>
                             <h1 className={s.title}>Надежные металлические конструкции для вашего участка</h1>
                             <p className={s.subTitle}>Современные решения для благоустройства территории и архитектурного оформления</p>

@@ -14,7 +14,7 @@ import Services from "../../../components/sections/services/Services"
 export default function ServicePage() {
     const [service, setService] = useState<ServiceType>()
     const idService = useParams()
-    console.log(service)
+    
     useEffect(() => {
             serviceService.getById(Number(idService.id)).then(setService)
             

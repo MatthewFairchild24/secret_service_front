@@ -96,11 +96,11 @@
             color: $contrast;
 
             box-shadow: $shadow-md;
-            transform: translate(-81px, 25px);
+            transform: translate(-7px, 7px);
         }
 
         &:active{
-            transform: translate(-80px, 27px)
+            transform: translate(-8px, 9px)
         }
 
         &:focus{

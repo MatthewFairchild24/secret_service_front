@@ -1,4 +1,5 @@
 @import '../../../styles/variables';
+@import '../../../styles/breakpoints';
 
 .content{
     padding-top: 11%;
@@ -11,7 +12,7 @@
 
 .title{
     font-size: clamp(28px, 4vw, 42px );
-    padding-bottom: 48px;
+    padding: 48px 0;
     font-weight: 700;
     align-self: flex-start;
 
@@ -86,7 +87,16 @@
 
 .projectContent{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    grid-template-columns: 1fr;
+    gap: 28px;
     padding: 3% 0;
+
+    @include up('sm'){
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include up('md'){
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+    }
 }   
