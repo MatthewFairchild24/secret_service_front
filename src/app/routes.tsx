@@ -6,6 +6,7 @@ import ServicesPage from "../pages/public/service/ServicesPage";
 import ServicePage from "../pages/public/service/ServicePage"
 import ContactPage from "../pages/public/contact/ContactPage";
 import LoginPage from "../pages/admin/login/LoginPage";
+import NotFoundPage from "../pages/public/notFound/NotFoundPage";
 
 
 export const router = createBrowserRouter([
@@ -15,5 +16,6 @@ export const router = createBrowserRouter([
     {path: '/services', element: <ServicesPage/>},
     {path: '/service/:id', element: <ServicePage/>},
     {path: '/contacts', element: <ContactPage/>},
-    {path: '/admin', element: <LoginPage/>}
+    {path: '/admin', element: <LoginPage/>},
+    {path: '*',  element: <NotFoundPage/>}
 ])  
