@@ -1,15 +1,20 @@
 @import '../../../styles/variables';
+@import '../../../styles/breakpoints';
 
 $fs-phone: clamp(16px, 0.25vw + 14px, 18px);
 
 
 .containerFeedback{
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr;
     margin: 0;
-    padding: 3% 0;
 
     width: 100%;
+
+    @include up('md'){
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     
 
 }
@@ -24,12 +29,18 @@ $fs-phone: clamp(16px, 0.25vw + 14px, 18px);
     }
 
     .infoText{
-        padding-bottom: 20%;
+        // padding-bottom: 0.1rem;
     }
 }
 
 .contInfo{
     color: $color-text-thirty;
+    padding-bottom: 2rem;
+
+    @include up('md'){
+        width: 85%;
+    }
+
     .contRowContent{
         padding: 1.5% 0;
 
@@ -48,20 +59,22 @@ $fs-phone: clamp(16px, 0.25vw + 14px, 18px);
 
 
 .contContent{ 
-    display: flex;
-    flex-direction: column;
-    width: clamp(70%, 15vw, 100%);
+    display: grid;
+    grid-template-columns: 1fr;
+    // width: clamp(100%, 15vw, 100%);
+    width: 100%;
     align-items: center;
 
     border: 2px solid $color-border; 
     background-color: $black;
     border-radius: $radius-md;
 
+
     .input{
-        width: 80%;
+        width: 90%;
         height: auto;
         padding-bottom: 4.5%;
-        margin-top: 5% ;
+        margin: 0.5rem 1rem;
         background-color: $color-surface;
         border: 2px solid $color-border;
         border-radius: $radius-sm;
@@ -74,7 +87,7 @@ $fs-phone: clamp(16px, 0.25vw + 14px, 18px);
         align-items: center;
         justify-content: center;
 
-        margin: 3% 0;
+        margin: 1rem ;
         padding: 13px 22px;
         border-radius: 999px;
 
